@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url(./images/—Pngtree—playful\ 3d\ cartoon\ child\ wearing_5595404.jpg);
+            background-size: cover;
+        }
+
+        #head {
+            font-size: 1.5rem;
+            color: rgb(0, 0, 0);
+        }
+
+        section {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+        #result {
+            color: rgb(0, 0, 0);
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="main">
+        <h1 id="head">Guess a number from 0-9</h1>
+        <input type="number" id="input">
+        <button onclick="guessWord()">GUESS</button>
+        <div id="result"></div>
+    </section>
+
+</body>
+
+</html>
+<script>
+
+    function guessWord() {
+        let number = input.value
+        console.log(number);
+        let result = document.getElementById('result')
+        let randNum = Math.floor(Math.random() * 10)
+        //console.log(randNum);
+        if (number < 0 || number > 9){
+            alert('Please enter a number between 0 and 9');
+            result.innerHTML = ''
+        } else if (number == randNum) {
+            console.log('correct');
+            result.innerHTML = `You guessed right, the number was ${randNum}`;
+        } else if (number !== randNum) {
+            console.log('Incorrect');
+            result.innerHTML = 'OOps... You guessd wrong' + `.The number was ${randNum}`;
+        } else {
+            alert("Invalid")
+            result.innerHTML = "Please enter a Number"
+        }
+
+    }
+
+
+
+
+</script>
